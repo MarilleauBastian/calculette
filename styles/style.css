@@ -1,0 +1,121 @@
+/* general */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: "Georgia", serif;
+}
+
+/*variables*/
+
+:root {
+  --amber-400: oklch(82.8% 0.189 84.429);
+  --amber-300: oklch(87.9% 0.169 91.605);
+  --slate-300: oklch(86.9% 0.022 252.894);
+  --slate-400: oklch(70.4% 0.04 256.788);
+  --zinc-400: oklch(70.5% 0.015 286.067);
+  --zinc-300: oklch(87.1% 0.006 286.286);
+  --stone-700: oklch(37.4% 0.01 67.558);
+  --stone-950: oklch(14.7% 0.004 49.25);
+  --neutral-50: oklch(98.5% 0 0);
+}
+
+/* elements */
+
+header {
+  padding: 10px;
+  background-color: var(--stone-950);
+  color: var(--neutral-50);
+}
+
+button {
+  user-select: none;
+}
+
+footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+/* classe */
+
+.conteneur-principal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteneur-corps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 10px;
+}
+
+.calculette {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-radius: 10px;
+  padding: 40px;
+  background-color: var(--stone-700);
+  color: var(--neutral-50);
+  .calculette-ecran {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    background-color: var(--stone-950);
+    padding: 10px;
+    font-size: 30px;
+    border-radius: 10px;
+    .calculette-ecran-ligne1 {
+      color: var(--zinc-400);
+    }
+  }
+  .calculette-boutons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    button {
+      font-size: 22px;
+      border-radius: 100px;
+      border: 1px solid black;
+      min-width: 70px;
+      min-height: 40px;
+      color: var(--neutral-50);
+      background-color: var(--slate-400);
+    }
+    button:hover {
+      background-color: var(--slate-300);
+      cursor: pointer;
+    }
+    button:active {
+      border: 1px solid white;
+    }
+    .ac-button {
+      grid-row: span 2;
+    }
+    .zero-button {
+      grid-column: span 2;
+    }
+    .zinc-button {
+      background-color: var(--zinc-400);
+    }
+    .zinc-button:hover {
+      background-color: var(--zinc-300);
+    }
+    .orange-button {
+      background-color: var(--amber-400);
+    }
+    .orange-button:hover {
+      background-color: var(--amber-300);
+    }
+  }
+}
