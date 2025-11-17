@@ -23,6 +23,10 @@ body {
   --stone-700: oklch(37.4% 0.01 67.558);
   --stone-950: oklch(14.7% 0.004 49.25);
   --neutral-50: oklch(98.5% 0 0);
+  --lime-400: oklch(84.1% 0.238 128.85);
+  --lime-300: oklch(89.7% 0.196 126.665);
+  --yellow-100: oklch(97.3% 0.071 103.193);
+  --yellow-50: oklch(98.7% 0.026 102.212);
 }
 
 /* elements */
@@ -31,6 +35,8 @@ header {
   padding: 10px;
   background-color: var(--stone-950);
   color: var(--neutral-50);
+  position: fixed;
+  width: 100%;
 }
 
 button {
@@ -44,7 +50,6 @@ footer {
 }
 
 /* classe */
-
 .conteneur-principal {
   min-height: 100vh;
   display: flex;
@@ -57,6 +62,63 @@ footer {
   align-items: center;
   flex: 1;
   padding: 10px;
+  margin-top: 75px;
+}
+
+.conteneur-mode-nuit {
+  margin-top: 60px;
+  position: fixed;
+  right: 0px;
+}
+.conteneur-mode-nuit button {
+  min-width: 50px;
+  min-height: 50px;
+  border-radius: 50px;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  color: black;
+}
+
+.modal.visible {
+  display: block;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  background-color: white;
+  width: 320px;
+  left: 50%;
+  top: 15%;
+  transform: translate(-50%, -50%);
+  padding: 15px;
+  border-radius: 5px;
+  border: 3px solid black;
+}
+
+.modal h2 {
+  display: inline-block;
+  padding-bottom: 20px;
+  padding-right: 15px;
+}
+
+.modal button {
+}
+
+.modal .bouton-fermer {
+  padding: 7px;
+  border-radius: 6px;
+  font-size: 20px;
+  border: none;
+}
+
+.boutons-theme button {
+  font-size: 20px;
+  padding: 3px;
+  border-radius: 5px;
 }
 
 .calculette {
@@ -67,55 +129,143 @@ footer {
   padding: 40px;
   background-color: var(--stone-700);
   color: var(--neutral-50);
+}
+
+.calculette-ecran {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  background-color: var(--stone-950);
+  padding: 10px;
+  min-height: 100px;
+  font-size: 30px;
+  border-radius: 10px;
+}
+.calculette-ecran-ligne1 {
+  color: var(--zinc-400);
+  max-width: 370px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.calculette-boutons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.calculette button {
+  font-size: 22px;
+  border-radius: 100px;
+  border: 1px solid black;
+  min-width: 70px;
+  min-height: 40px;
+  color: var(--neutral-50);
+  background-color: var(--slate-400);
+}
+button:hover {
+  background-color: var(--slate-300);
+  cursor: pointer;
+}
+button:active {
+  border: 1px solid white;
+}
+.ac-button {
+  grid-row: span 2;
+}
+.zero-button {
+  grid-column: span 2;
+}
+.zinc-button {
+  background-color: var(--zinc-400) !important;
+}
+.zinc-button:hover {
+  background-color: var(--zinc-300) !important;
+}
+.orange-button {
+  background-color: var(--amber-400) !important;
+}
+.orange-button:hover {
+  background-color: var(--amber-300) !important;
+}
+
+.jour {
+  background-color: var(--yellow-100);
+  .calculette {
+    background-color: white;
+  }
+}
+button.jour:hover {
+  background-color: var(--yellow-50);
+}
+
+.nuit {
+  background-color: var(--stone-950);
+  color: #e4d9ff;
+  .modal {
+    background-color: #30343f;
+  }
+  .calculette {
+    background-color: #30343f;
+  }
   .calculette-ecran {
-    display: flex;
-    flex-direction: column;
-    align-items: end;
-    background-color: var(--stone-950);
-    padding: 10px;
-    font-size: 30px;
-    border-radius: 10px;
-    .calculette-ecran-ligne1 {
-      color: var(--zinc-400);
-    }
+    color: #fafaff;
   }
-  .calculette-boutons {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    button {
-      font-size: 22px;
-      border-radius: 100px;
-      border: 1px solid black;
-      min-width: 70px;
-      min-height: 40px;
-      color: var(--neutral-50);
-      background-color: var(--slate-400);
-    }
-    button:hover {
-      background-color: var(--slate-300);
-      cursor: pointer;
-    }
-    button:active {
-      border: 1px solid white;
-    }
-    .ac-button {
-      grid-row: span 2;
-    }
-    .zero-button {
-      grid-column: span 2;
-    }
-    .zinc-button {
-      background-color: var(--zinc-400);
-    }
-    .zinc-button:hover {
-      background-color: var(--zinc-300);
-    }
-    .orange-button {
-      background-color: var(--amber-400);
-    }
-    .orange-button:hover {
-      background-color: var(--amber-300);
-    }
+  .calculette-ecran-ligne1 {
+    color: #e4d9ff;
   }
+
+  .calculette button {
+    background-color: #22223b;
+  }
+
+  .orange-button {
+    background-color: #006494 !important;
+  }
+  .zinc-button {
+    background-color: #140152 !important;
+  }
+  .modal {
+    border: 3px solid #e4d9ff;
+  }
+}
+.nuit:hover {
+  .orange-button:hover {
+    background-color: #0582ca !important;
+  }
+  .zinc-button:hover {
+    background-color: #22007c !important;
+  }
+  .calculette button:hover {
+    background-color: #4a4e69 !important;
+  }
+}
+button.nuit:hover {
+  background-color: var(--stone-700);
+}
+
+.noel {
+  background-color: var(--lime-400);
+  color: red;
+  .calculette {
+    background-color: red;
+  }
+}
+button.noel:hover {
+  background-color: var(--lime-300);
+}
+
+body.normal {
+  background-color: white;
+}
+
+body.nuit {
+  background-color: #273469;
+}
+
+body.jour {
+  background-color: var(--yellow-100);
+}
+
+body.noel {
+  background: var(--lime-400);
 }
